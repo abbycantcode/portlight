@@ -1,0 +1,9 @@
+{
+  "uuid": "portlight@portlight.local",
+  "name": "Portlight",
+  "description": "See which processes use your TCP and UDP ports. Stop a local server from the panel. Requires Python 3.10 or later.",
+  "url": "https://github.com/abbycantcode/portlight",
+  "version": 1,
+  "version-name": "0.1.0",
+  "shell-version": ["46", "47", "48", "49", "50"]
+}

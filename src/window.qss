@@ -1,0 +1,107 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+* {
+    color: #f2f6fc;
+    font-size: 14px;
+    background: transparent;
+    border: none;
+}
+QFrame#surface {
+    background-color: #171c24;
+    border: 1px solid #44505e;
+    border-radius: 18px;
+}
+QLabel#title { font-size: 20px; font-weight: 700; }
+QPushButton {
+    border: 1px solid transparent;
+    border-radius: 8px;
+    color: #bcc9da;
+    min-height: 27px;
+    padding: 0 9px;
+    font-size: 13px;
+    font-weight: 600;
+}
+QPushButton:hover { color: white; background-color: #303b49; }
+QPushButton:focus { border-color: #75ebc6; }
+QPushButton:pressed { background-color: #384451; }
+QPushButton#iconButton, QPushButton#close { padding: 0 6px; }
+QPushButton#close:hover { background-color: #602e36; }
+QPushButton#live, QPushButton#link { color: #79eac9; }
+QPushButton#live:checked { color: #ffcb85; }
+QPushButton#link { text-align: left; padding: 0; }
+QLineEdit#search {
+    background-color: #242b35;
+    border: 1px solid #3c4857;
+    border-radius: 10px;
+    padding: 6px 9px;
+    selection-background-color: #80e8cd;
+    selection-color: #162620;
+}
+QLineEdit#search:focus { border-color: #66c9ae; }
+QFrame#tabs { border-radius: 10px; background-color: #0f141c; }
+QPushButton#tab:checked { background-color: #30423f; color: #8cf1cf; }
+QPushButton#mine { border: 1px solid #465568; padding: 0 12px; }
+QPushButton#mine:checked { color: #8cf1cf; background-color: #24433d; border-color: #508e7b; }
+QPushButton#mine:focus { border-color: #76ebc9; }
+QFrame#headings {
+    background-color: #1e252f;
+    border-top: 1px solid #2d3643;
+    border-bottom: 1px solid #2d3643;
+}
+QPushButton#heading, QLabel#heading {
+    color: #b1bfd2;
+    font-size: 11px;
+    font-weight: 700;
+    text-align: left;
+    padding: 0;
+}
+QPushButton#heading:hover { color: white; background-color: transparent; }
+QScrollBar:vertical { width: 7px; background: transparent; margin: 2px 0; }
+QScrollBar::handle:vertical { background: #526071; min-height: 22px; border-radius: 3px; }
+QScrollBar::handle:vertical:hover { background: #70849b; }
+QScrollBar::sub-line:vertical, QScrollBar::add-line:vertical { height: 0; }
+QScrollBar::sub-page:vertical, QScrollBar::add-page:vertical { background: none; }
+QFrame#row, QFrame#expanded { min-height: 60px; border-bottom: 1px solid #2b3440; }
+QFrame#expanded { background-color: #202832; }
+QPushButton#info { min-height: 53px; max-height: 53px; padding: 0; text-align: left; }
+QPushButton#info:hover { background-color: #232b36; }
+QLabel#port { font: bold 16px "DejaVu Sans Mono", monospace; }
+QLabel#tcp, QLabel#udp {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: 5px;
+}
+QLabel#tcp { background-color: #1e374f; color: #90ceff; }
+QLabel#udp { background-color: #39314f; color: #d6baff; }
+QLabel#process { font-size: 15px; font-weight: 600; }
+QLabel#address, QLabel#secondary, QLabel#caption, QLabel#notice, QLabel#warning {
+    font-size: 12px;
+    color: #b0bfd2;
+}
+QLabel#address { font-family: "DejaVu Sans Mono", monospace; }
+QLabel#notice { color: #7ceac7; }
+QLabel#warning, QLabel#question { color: #ffcb85; }
+QLabel#note { color: #bdc9d9; font-size: 13px; }
+QLabel#empty { font-size: 14px; color: #aebed1; }
+QPushButton#stop, QPushButton#force {
+    color: #ffa8a5;
+    background-color: #38262d;
+    border-color: #513039;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 0 3px;
+}
+QPushButton#stop:hover, QPushButton#stop:focus, QPushButton#force {
+    background-color: #5a272b;
+    color: #ffceca;
+    border-color: #ff9996;
+}
+QPushButton#lock { padding: 0; }
+QFrame#footer { border-top: 1px solid #303946; }
+QPushButton#cancel { background-color: #2d3644; }
+QPushButton#accept { background-color: #ffaba7; color: #3c151a; }
+QPushButton#accept:hover { background-color: #ffd1ce; }
+QToolTip {
+    background: #202832; color: #f2f6fc; padding: 5px;
+    border: 1px solid #586579; border-radius: 4px;
+}

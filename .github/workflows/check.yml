@@ -1,0 +1,37 @@
+name: Check Portlight
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Install desktop test dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends \
+            dbus-daemon desktop-file-utils gnome-shell iproute2 libgl1-mesa-dri \
+            python3-pyqt6 fonts-dejavu-core
+          python3 -m venv "$RUNNER_TEMP/style"
+          "$RUNNER_TEMP/style/bin/pip" install ruff==0.15.6
+          echo "$RUNNER_TEMP/style/bin" >> "$GITHUB_PATH"
+      - name: Test the helper, installer and Qt app
+        run: make check PYTHON=/usr/bin/python3
+      - name: Install the ZIP in an isolated GNOME session
+        run: make test-gnome PYTHON=/usr/bin/python3
+      - name: Verify checksums and source contents
+        shell: bash
+        run: |
+          (cd dist && sha256sum -c SHA256SUMS)
+          tar -tzf dist/portlight-*.tar.gz | cut -d/ -f2- | LC_ALL=C sort > "$RUNNER_TEMP/manifest"
+          git ls-files | LC_ALL=C sort | diff -u - "$RUNNER_TEMP/manifest"
